@@ -1906,3 +1906,12 @@ body {
     color: var(--text-primary);
     text-align: right;
 }
+
+.company-hero {
+    min-height: auto;
+    padding: clamp(140px, 22vh, 220px) 0 clamp(72px, 12vh, 128px);
+}
+
+.company-hero .hero-actions {
+    margin-bottom: 0;
+}
