@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
     let menuOpen = false;
 
-    mobileToggle?.addEventListener('click', () => {
+    mobileToggle.addEventListener('click', () => {
         menuOpen = !menuOpen;
         navLinks.classList.toggle('mobile-open', menuOpen);
         mobileToggle.classList.toggle('active', menuOpen);
