@@ -1875,3 +1875,34 @@ body {
         display: none;
     }
 }
+
+/* Industry landing pages */
+.industry-content .btn {
+    margin-top: 24px;
+}
+
+.industry-page .hero {
+    min-height: auto;
+    padding: 140px 0 64px;
+}
+
+.industry-page .hero-actions {
+    margin-bottom: 0;
+}
+
+.industry-page .services {
+    padding: 48px 0;
+}
+
+.industry-page .video-demo-content {
+    max-width: 900px;
+}
+
+.industry-page #demo {
+    scroll-margin-top: 72px;
+}
+
+.industry-switch {
+    color: var(--text-primary);
+    text-align: right;
+}
