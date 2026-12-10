@@ -3,13 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://voranex-contact-api.voranexai.workers.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://voranex-contact-api.voranexai.workers.dev; navigate-to 'self'; object-src 'none'; embed-src 'none';">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
-    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
     <title>Clinical Document Intelligence | Voranex.ai</title>
     <meta name="description" content="Connect evidence across fragmented clinical records, reconstruct patient timelines, and surface discrepancies for clinical review.">
     <link rel="canonical" href="https://www.voranex.ai/healthcare/">
@@ -19,7 +12,7 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body class="industry-page">
-    <header class="navbar" id="navbar">
+    <header class="navbar">
         <nav class="container nav-container" aria-label="Main navigation">
             <a href="/" class="logo">
                 <img src="/Voranex_Logo.png" class="logo-img" alt="">
@@ -69,102 +62,6 @@
                 </div>
             </div>
         </section>
-        <section class="demo" id="clinical-assistant">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Clinical AI Assistant</h2>
-                </div>
-        <div class="demo-container" id="chatDemo">
-            <div class="demo-sidebar">
-                <h3>Example Questions</h3>
-                <p class="demo-sidebar-subtitle">Click to try</p>
-                <div class="example-questions">
-                    <button class="example-btn" data-question="What are the symptoms of diabetes?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the symptoms of diabetes?
-                    </button>
-                    <button class="example-btn" data-question="How is hypertension diagnosed?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        How is hypertension diagnosed?
-                    </button>
-                    <button class="example-btn" data-question="What treatments are available for heart failure?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What treatments are available for heart failure?
-                    </button>
-                    <button class="example-btn" data-question="Summarize diabetes management strategies">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-                        Summarize diabetes management strategies
-                    </button>
-                    <button class="example-btn" data-question="What are the signs of pneumonia?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the signs of pneumonia?
-                    </button>
-                    <button class="example-btn" data-question="What causes chest pain?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What causes chest pain?
-                    </button>
-                    <button class="example-btn" data-question="How is asthma managed?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        How is asthma managed?
-                    </button>
-                    <button class="example-btn" data-question="What are the warning signs of stroke?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the warning signs of stroke?
-                    </button>
-                    <button class="example-btn" data-question="What lab tests diagnose anemia?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-                        What lab tests diagnose anemia?
-                    </button>
-                    <button class="example-btn" data-question="How to prevent cardiovascular disease?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        How to prevent cardiovascular disease?
-                    </button>
-                </div>
-                <div class="demo-info">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <p>This demo uses sample clinical data from PMC-Patients dataset for demonstration purposes only.</p>
-                </div>
-            </div>
-            <div class="demo-chat">
-                <div class="chat-header">
-                    <div class="chat-header-content">
-                        <div class="chat-status">
-                            <span class="status-dot"></span>
-                            <span>AI Assistant</span>
-                        </div>
-                        <span class="chat-subtitle">Clinical Document Q&A Demo</span>
-                    </div>
-                </div>
-                <div class="chat-messages" id="chatMessages">
-                    <div class="message message-assistant">
-                        <div class="message-avatar">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        </div>
-                        <div class="message-content">
-                            <p>Hello! I'm your clinical AI assistant. I can help answer questions about clinical documents, summarize medical information, and provide insights from clinical literature.</p>
-                            <p>Try asking a question or click one of the examples on the left!</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="chat-input-wrapper">
-                    <div class="chat-input-container">
-                        <input
-                            type="text"
-                            class="chat-input"
-                            id="chatInput"
-                            placeholder="Ask about symptoms, treatments, diagnoses..."
-                            autocomplete="off"
-                        >
-                        <button class="chat-send-btn" id="chatSendBtn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-            </div>
-        </section>
     </main>
-    <script src="/script.js"></script>
 </body>
 </html>
