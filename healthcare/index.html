@@ -3,64 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clinical Document Intelligence | Voranex.ai</title>
-    <meta name="description" content="Connect evidence across fragmented clinical records, reconstruct patient timelines, and surface discrepancies for clinical review.">
+
+    <title>Healthcare AI Applications | Voranex.ai</title>
+    <meta name="description" content="Explore evidence-grounded healthcare AI for clinical documentation, longitudinal case investigation, and healthcare information assistance.">
+    <meta name="author" content="Voranex.ai">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.voranex.ai/healthcare/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.voranex.ai/healthcare/">
+    <meta property="og:title" content="Healthcare AI Applications | Voranex.ai">
+    <meta property="og:description" content="Explore evidence-grounded healthcare AI for clinical documentation, longitudinal case investigation, and healthcare information assistance.">
+    <meta property="og:image" content="https://www.voranex.ai/Voranex_Logo.png">
+    <meta property="og:site_name" content="Voranex.ai">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Healthcare AI Applications | Voranex.ai">
+    <meta name="twitter:description" content="Explore evidence-grounded healthcare AI for clinical documentation, longitudinal case investigation, and healthcare information assistance.">
+    <meta name="twitter:image" content="https://www.voranex.ai/Voranex_Logo.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="/Voranex_Logo.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body class="industry-page">
-    <header class="navbar">
-        <nav class="container nav-container" aria-label="Main navigation">
+
+<!-- Navigation -->
+<header class="healthcare-nav">
+    <div class="container">
+        <div class="healthcare-nav-inner">
             <a href="/" class="logo">
-                <img src="/Voranex_Logo.png" class="logo-img" alt="">
+                <img src="/Voranex_Logo.png" class="logo-img" alt="Voranex.ai">
                 <span class="logo-text">Voranex<span class="logo-accent">.ai</span></span>
             </a>
-        </nav>
-    </header>
-    <main>
-        <section class="hero">
-            <div class="container hero-content">
-                <span class="section-tag">Healthcare</span>
-                <h1 class="text-gradient">Clinical Document Intelligence</h1>
-                <p class="hero-subtitle">Connect evidence across fragmented clinical records, reconstruct patient timelines, and surface discrepancies for clinical review.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="#demo">Watch the demo</a>
-                    <a class="btn btn-ghost" href="/#contact">Request a Private Demo</a>
+            <nav class="healthcare-nav-links" aria-label="Page navigation">
+                <a href="/">Home</a>
+                <a href="#applications">Applications</a>
+                <a href="#demo">Demo</a>
+                <a href="/#contact" class="btn btn-primary btn-nav">Request a Private Demo</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+        <span class="section-tag">Healthcare</span>
+        <h1>AI for Complex<br><span class="text-gradient">Clinical Workflows</span></h1>
+        <p class="hero-subtitle">Evidence-grounded intelligence for clinical documentation, patient record investigation, and healthcare information assistance.</p>
+        <div class="hero-actions">
+            <a href="/#contact" class="btn btn-primary btn-lg">Request a Private Demo</a>
+            <a href="#demo" class="btn btn-outline btn-lg">Watch the Demo</a>
+        </div>
+    </div>
+</section>
+
+<!-- Healthcare Challenges -->
+<section class="healthcare-challenges">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Healthcare Challenges</span>
+            <h2>Complex Problems in<br><span class="text-gradient">Clinical Workflows</span></h2>
+        </div>
+        <div class="challenges-grid">
+            <div class="challenge-card">
+                <div class="challenge-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="8" y="2" width="12" height="16" rx="2"/>
+                        <path d="M4 6a2 2 0 00-2 2v12a2 2 0 002 2h10"/>
+                    </svg>
+                </div>
+                <h3>Fragmented Clinical Records</h3>
+                <p>Patient information spread across multiple systems, document types, and clinical encounters.</p>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </div>
+                <h3>Manual Clinical Documentation</h3>
+                <p>Clinical staff spend significant time on manual document processing, summarization, and report preparation.</p>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                    </svg>
+                </div>
+                <h3>Complex Patient Record Review</h3>
+                <p>Longitudinal case review requires reconstructing timelines, reconciling information, and identifying discrepancies.</p>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+                    </svg>
+                </div>
+                <h3>Healthcare Information Access</h3>
+                <p>Clinicians need timely access to relevant clinical knowledge, medical literature, and patient-specific information.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clinical Applications -->
+<section class="healthcare-applications" id="applications">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Clinical Applications</span>
+            <h2>AI-Assisted<br><span class="text-gradient">Healthcare Applications</span></h2>
+        </div>
+        <div class="applications-grid">
+            <!-- A. Clinical Documentation & Reporting -->
+            <div class="app-card">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                    Clinical Documentation & Reporting
+                </h3>
+                <div class="app-sections">
+                    <div class="app-section">
+                        <span class="app-label">Inputs</span>
+                        <p>Clinical notes, scanned documents, structured records.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Capabilities</span>
+                        <p>Information extraction, document structuring, patient summarization, clinical report generation.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Outputs</span>
+                        <p>Structured information, concise patient summaries, and draft clinical reports for review.</p>
+                    </div>
                 </div>
             </div>
-        </section>
-        <section class="services" aria-label="Healthcare workflows">
-            <div class="container services-grid">
-            <article class="service-card">
-                <h3>Organize medical documents</h3>
-                <p>Group documents by topic and flag ambiguous assignments for review.</p>
-            </article>
-            <article class="service-card">
-                <h3>Reconstruct clinical timelines</h3>
-                <p>Connect findings across notes, reports, and medication lists.</p>
-            </article>
-            <article class="service-card">
-                <h3>Investigate discrepancies</h3>
-                <p>Surface missing or conflicting details alongside the supporting evidence.</p>
-            </article>
-            </div>
-        </section>
-        <section class="demo" id="demo">
-            <div class="container video-demo-content">
-                <div class="section-header">
-                    <h2>Agentic Clinical Document Investigation Platform</h2>
-                </div>
-                <div class="video-wrapper">
-                    <video controls playsinline preload="none" aria-label="Agentic Clinical Document Investigation Platform">
-                        <source src="/Agentic-Clinical-Document-Investigation-Platform.mp4" type="video/mp4">
-                        <a href="/Agentic-Clinical-Document-Investigation-Platform.mp4">Open the demo video</a>
-                    </video>
+            <!-- B. Longitudinal Clinical Case Review -->
+            <div class="app-card">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    Longitudinal Clinical Case Review
+                </h3>
+                <div class="app-sections">
+                    <div class="app-section">
+                        <span class="app-label">Inputs</span>
+                        <p>Historical patient records, encounter notes, and medication lists.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Capabilities</span>
+                        <p>Timeline reconstruction, medication reconciliation, contradiction detection, and gap investigation.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Outputs</span>
+                        <p>Patient timelines, flagged discrepancies, and evidence-linked findings.</p>
+                    </div>
                 </div>
             </div>
-        </section>
-    </main>
+            <!-- C. Healthcare Knowledge Assistance -->
+            <div class="app-card">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+                    </svg>
+                    Healthcare Knowledge Assistance
+                </h3>
+                <div class="app-sections">
+                    <div class="app-section">
+                        <span class="app-label">Inputs</span>
+                        <p>User questions, conversation context, and approved healthcare knowledge sources.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Capabilities</span>
+                        <p>Context-aware conversational AI, clinical knowledge retrieval, and medical literature summarization.</p>
+                    </div>
+                    <div class="app-section">
+                        <span class="app-label">Outputs</span>
+                        <p>Grounded conversational responses and relevant supporting information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clinical Workflow -->
+<section class="healthcare-workflow">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Conceptual Workflow</span>
+            <h2>Evidence-Grounded<br><span class="text-gradient">Clinical Workflow</span></h2>
+            <p>A conceptual view of how AI-assisted analysis supports clinical document workflows.</p>
+        </div>
+        <div class="workflow-steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Ingest</h3>
+                <p>Connect clinical documents, patient records, and approved knowledge sources.</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Extract & Retrieve</h3>
+                <p>Structure clinical information and retrieve relevant evidence from connected sources.</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Analyze & Validate</h3>
+                <p>Apply AI-assisted analysis, cross-reference findings, and flag discrepancies for review.</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Deliver for Review</h3>
+                <p>Produce evidence-linked outputs with source traceability for human review.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Demo Section -->
+<section class="demo" id="demo">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Technology Demonstration</span>
+            <h2><span class="text-gradient">Agentic Clinical Document Investigation</span></h2>
+            <p>See how AI agents investigate clinical documents, reconstruct patient timelines, and surface evidence-linked findings.</p>
+        </div>
+        <div class="video-demo-content">
+            <div class="video-wrapper">
+                <video controls playsinline preload="none" aria-label="Agentic Clinical Document Investigation Platform demonstration">
+                    <source src="/Agentic-Clinical-Document-Investigation-Platform.mp4" type="video/mp4">
+                    <a href="/Agentic-Clinical-Document-Investigation-Platform.mp4">Download the demo video</a>
+                </video>
+            </div>
+        </div>
+        <div class="healthcare-demo-cta">
+            <p>Interested in learning more about our healthcare AI capabilities?</p>
+            <a href="/#contact" class="btn btn-primary btn-lg">Request a Private Demo</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <img src="/Voranex_Logo.png" alt="Voranex.ai" class="logo-img logo-img-sm">
+                </a>
+                <p>Evidence-grounded AI for reliable healthcare workflows.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="#applications">Applications</a>
+                <a href="#demo">Demo</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voranex.ai. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
 </body>
 </html>
