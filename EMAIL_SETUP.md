@@ -548,17 +548,7 @@ Zoho Mail free plan has restrictions:
 
 ### Step 25: Update Website Contact Form Email
 
-Your contact form currently uses Web3Forms. You may want to:
-
-1. Keep Web3Forms (it's already working)
-2. OR update Web3Forms to forward to your new Zoho emails
-
-To update Web3Forms settings:
-1. Go to: https://web3forms.com
-2. Log in to your account
-3. Find your form with access key: `c32b6ad3-9447-4cb9-b115-de956dfc77dd`
-4. Update email recipient to: `info@voranex.ai`
-5. Save changes
+The contact form now submits to a Cloudflare Worker endpoint. The previous Web3Forms integration has been replaced. To update the recipient email address, modify the Cloudflare Worker configuration.
 
 **Status:** ⬜ Contact Form Email Updated
 

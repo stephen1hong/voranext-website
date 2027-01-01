@@ -27,7 +27,6 @@ Supporting files:
   - `Building_Future_of_Intelligent_Workflows.png` (About section)
 - Video assets (demo videos, used in Demo section):
   - `Agentic-Clinical-Document-Investigation-Platform.mp4` (89MB, healthcare demo)
-  - `Evidence-Grounded-Agentic-Financial-Intelligence-System.mp4` (57MB, financial services demo)
 
 ## Development Workflow
 
@@ -36,7 +35,7 @@ Supporting files:
 This is a static site with no build process or testing framework. Manual testing is done by opening the site in a browser and verifying functionality. Focus on:
 - Cross-browser compatibility (Chrome, Firefox, Safari, Edge)
 - Mobile responsiveness at different viewport sizes
-- Form submission through Web3Forms
+- Contact form submission
 - All interactive features (scroll animations, mobile menu, hover effects)
 
 ### Testing Locally
@@ -99,7 +98,7 @@ The JavaScript handles:
   - Tab switching between chat demo and video demos
   - Interactive chat with mock clinical responses database
   - Real-time typing indicators and message animations
-- **Form handling:** Integrated with Web3Forms (access key: `c32b6ad3-9447-4cb9-b115-de956dfc77dd`), includes client-side validation
+- **Form handling:** Contact form submits to a Cloudflare Worker endpoint, includes client-side validation
 - **Smooth scrolling:** For anchor links with navbar offset
 - **Security protections:** Multi-layer defense against redirects, XSS, and injection attacks (see SECURITY.md for details)
 
@@ -149,16 +148,15 @@ The demo section (`index.html` lines 339-508) includes two interactive experienc
    - Uses mock response database with clinical information
    - Simulates typing indicators and source citations
 
-2. **Video Demos:** Two-column grid showcasing platform capabilities
-   - Healthcare: Clinical document investigation demo with GitHub link
-   - Financial Services: Financial intelligence system demo
-   - Videos use native HTML5 video players with controls
+2. **Video Demos:** Platform capability demonstration
+   - Healthcare: Clinical document investigation demo
+   - Video uses native HTML5 video player with controls
 
 ## Important Considerations
 
 - **No build step:** Changes take effect immediately, test thoroughly before committing
 - **Performance:** Keep images optimized; current JPGs are for hero/feature images. Two MP4 video files (146MB total) are used in the Demo section's video demos.
-- **Form backend:** Contact form uses Web3Forms service - already functional and configured
+- **Form backend:** Contact form submits to a Cloudflare Worker at `voranex-contact-api.voranexai.workers.dev`
 - **Custom domain:** The CNAME file must contain exactly `www.voranex.ai` for proper routing
 - **Missing assets:** HTML references `logo-icon.svg` as favicon which doesn't exist — browser will show default icon until added
 - **Security:** Site implements extensive security protections including CSP headers, runtime protections against redirects, and XSS prevention (see SECURITY.md). Security contact: security@voranex.ai (.well-known/security.txt)

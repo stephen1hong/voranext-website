@@ -443,77 +443,72 @@ document.addEventListener('DOMContentLoaded', () => {
     // Demo Chat Functionality
     // ========================================
 
-    // Mock clinical responses database
+    // Scripted demonstration responses — illustrative clinical workflow examples
+    // All patient names, dates, and clinical details are fictional.
     const mockResponses = {
-        "what are the symptoms of diabetes": {
-            answer: "According to the retrieved clinical documents, common symptoms of diabetes include:\n\n• **Increased thirst and frequent urination** - The body tries to eliminate excess glucose through urine\n• **Extreme fatigue** - Cells aren't getting enough glucose for energy\n• **Blurred vision** - High blood sugar levels can affect the lens of the eye\n• **Slow-healing wounds** - High glucose levels impair circulation and immune response\n• **Unexplained weight loss** - Especially in Type 1 diabetes\n• **Tingling or numbness** - In hands and feet, indicating nerve damage\n\nThese symptoms may develop gradually in Type 2 diabetes but can appear suddenly in Type 1 diabetes. Early detection and management are crucial for preventing complications.",
-            sources: ["PMID:34521245", "PMID:33891047", "PMC-Patients-127"]
+        "summarize the patient record": {
+            answer: "**Patient Record Summary — Illustrative Example**\n\n**Patient:** Jane Doe (fictional), 67 years old\n**Record Span:** 2021-01-15 to 2024-03-22 (14 encounters across 3 facilities)\n\n**Active Problem List (extracted from records):**\n• Type 2 Diabetes Mellitus — documented since 2021\n• Hypertension — documented since 2019\n• Chronic Kidney Disease, Stage 3a — first noted 2022-06-10\n\n**Recent Clinical Summary:**\nMost recent encounter (2024-03-22) documents stable blood pressure, HbA1c of 7.2%, and eGFR of 52 mL/min. Referring physician recommended nephrology follow-up.\n\n**Note:** This is an illustrative example of clinical document summarization. Actual summaries would be generated from connected patient records and should be verified by a qualified clinician.",
+            sources: ["Illustrative Source: EHR Encounter Notes", "Illustrative Source: Lab Results Panel"]
         },
-        "how is hypertension diagnosed": {
-            answer: "Based on the clinical literature, hypertension is diagnosed through the following process:\n\n**Blood Pressure Measurement:**\n• Multiple readings taken on separate occasions\n• Both systolic (top number) and diastolic (bottom number) pressures recorded\n• Readings consistently ≥130/80 mmHg indicate hypertension (ACC/AHA guidelines)\n\n**Diagnostic Steps:**\n1. **Initial Screening** - Blood pressure checked during routine visits\n2. **Confirmation** - At least 2-3 elevated readings on different days\n3. **Ambulatory Monitoring** - 24-hour BP monitoring may be used for confirmation\n4. **Physical Examination** - Check for signs of end-organ damage\n5. **Laboratory Tests** - Assess kidney function, blood sugar, cholesterol\n\n**Classification:**\n• Elevated: 120-129/<80 mmHg\n• Stage 1: 130-139/80-89 mmHg\n• Stage 2: ≥140/≥90 mmHg\n\nEarly diagnosis allows for lifestyle modifications and treatment to prevent cardiovascular complications.",
-            sources: ["PMID:29146535", "PMID:31843071", "PMC-Patients-89"]
+        "reconstruct the patient timeline": {
+            answer: "**Patient Timeline Reconstruction — Illustrative Example**\n\n**Patient:** John Smith (fictional)\n**Records Analyzed:** 23 documents across 4 providers\n\n**Reconstructed Timeline:**\n• **2020-03-10** — Initial presentation: chest discomfort during exercise. ECG normal. (Source: Primary Care Note)\n• **2020-05-18** — Stress test: borderline findings. Referred to cardiology. (Source: Cardiology Referral)\n• **2020-07-02** — Cardiology consult: started on statin therapy. (Source: Cardiology Note)\n• **2021-01-14** — Follow-up: lipid panel improved. Continued current regimen. (Source: Lab Report)\n• **2021-09-22** — ER visit: acute chest pain. Troponin negative. Discharged. (Source: ED Summary)\n• **2022-02-11** — Annual physical: new finding of elevated fasting glucose. (Source: Primary Care Note)\n\n**Gaps Identified:**\n• No documented cardiology follow-up between 2021-01 and 2021-09.\n• ER discharge summary not forwarded to primary care provider.\n\n**Note:** This is an illustrative example of patient timeline reconstruction. All names, dates, and clinical details are fictional.",
+            sources: ["Illustrative Source: Primary Care Notes", "Illustrative Source: Cardiology Records", "Illustrative Source: ED Summary"]
         },
-        "what treatments are available for heart failure": {
-            answer: "The clinical evidence supports a multi-faceted treatment approach for heart failure:\n\n**Pharmacological Treatments:**\n• **ACE Inhibitors/ARBs** - Reduce workload on the heart, improve survival\n• **Beta-blockers** - Slow heart rate, reduce blood pressure\n• **Diuretics** - Remove excess fluid, reduce symptoms\n• **Aldosterone antagonists** - Improve outcomes in advanced heart failure\n• **SGLT2 Inhibitors** - Newer class showing significant benefit\n\n**Device Therapy:**\n• **Implantable cardioverter-defibrillator (ICD)** - For arrhythmia risk\n• **Cardiac resynchronization therapy (CRT)** - For certain heart failure patterns\n• **Ventricular assist devices (VADs)** - For advanced cases\n\n**Lifestyle Modifications:**\n• Sodium restriction (<2g/day)\n• Fluid management\n• Regular exercise (as tolerated)\n• Weight monitoring\n• Smoking cessation\n\n**Advanced Options:**\n• Heart transplantation for end-stage disease\n\nTreatment is individualized based on ejection fraction, symptoms, and comorbidities. Regular monitoring and medication adherence are essential for optimal outcomes.",
-            sources: ["PMID:35363499", "PMID:34449189", "PMC-Patients-203"]
+        "check for medication discrepancies": {
+            answer: "**Medication Documentation Discrepancy Report — Illustrative Example**\n\n**Patient:** Mary Johnson (fictional)\n**Records Compared:** Primary care medication list vs. hospital discharge summary vs. pharmacy fill records\n\n**Discrepancies Detected:**\n\n1. **Metformin Dosage Conflict**\n   • Primary care note (2024-01-15): Metformin 500 mg twice daily\n   • Hospital discharge (2024-02-20): Metformin 1000 mg twice daily\n   • Status: Dosage increase not reflected in primary care record\n   • Flagged for clinician review\n\n2. **Missing Medication**\n   • Lisinopril 10 mg daily appears in pharmacy records but is absent from the hospital discharge medication list\n   • Status: Possible omission during discharge reconciliation\n   • Flagged for clinician review\n\n3. **Discontinued Medication Still Listed**\n   • Atorvastatin 40 mg was discontinued per cardiology note (2023-11-05) but remains on the primary care active medication list\n   • Status: Record update may be needed\n\n**Note:** This is an illustrative example of medication discrepancy detection. All patient names, medications, and details are fictional. Discrepancy findings require verification by a qualified clinician.",
+            sources: ["Illustrative Source: PCP Medication List", "Illustrative Source: Discharge Summary", "Illustrative Source: Pharmacy Records"]
         },
-        "summarize diabetes management strategies": {
-            answer: "**Comprehensive Diabetes Management Summary:**\n\n**Glycemic Control:**\n• Target HbA1c <7% for most adults (individualized targets)\n• Regular blood glucose monitoring\n• Medication titration based on response\n\n**Pharmacotherapy:**\n• Metformin as first-line for Type 2 diabetes\n• Additional agents: SGLT2 inhibitors, GLP-1 agonists, DPP-4 inhibitors\n• Insulin therapy when oral agents insufficient\n• Newer agents show cardiovascular and renal benefits\n\n**Lifestyle Interventions:**\n• Medical nutrition therapy with carbohydrate management\n• Regular physical activity (150 min/week moderate exercise)\n• Weight management (5-10% loss improves outcomes)\n• Smoking cessation\n\n**Complication Prevention:**\n• Annual eye exams for retinopathy screening\n• Regular foot examinations\n• Blood pressure control (<130/80 mmHg)\n• Lipid management with statins\n• Kidney function monitoring\n\n**Patient Education:**\n• Self-management training\n• Recognition of hypo/hyperglycemia\n• Sick day management\n\nA team-based approach involving physicians, diabetes educators, dietitians, and pharmacists optimizes outcomes. Regular monitoring and treatment adjustments are key to preventing long-term complications.",
-            sources: ["PMID:34399612", "PMID:33510071", "PMC-Patients-156", "PMC-Patients-178"]
+        "find supporting clinical evidence": {
+            answer: "**Evidence Retrieval and Provenance — Illustrative Example**\n\n**Query:** Supporting evidence for CKD Stage 3a diagnosis\n**Patient:** Jane Doe (fictional)\n\n**Evidence Retrieved:**\n\n1. **Lab Result — eGFR Trend**\n   • 2022-06-10: eGFR 58 mL/min (Source: Regional Lab Report, page 2)\n   • 2022-12-15: eGFR 55 mL/min (Source: Annual Lab Panel, page 1)\n   • 2023-06-20: eGFR 53 mL/min (Source: Nephrology Lab Order, page 1)\n   • Interpretation: Sustained eGFR 45-59 over >90 days consistent with Stage 3a\n\n2. **Clinical Note Reference**\n   • 2022-08-14: \"Assessment: CKD Stage 3a, likely secondary to long-standing hypertension and diabetes.\" (Source: Nephrology Consult Note, paragraph 3)\n\n3. **Supporting Documentation**\n   • Urinalysis (2022-06-10): Microalbuminuria detected (Source: Lab Report, page 3)\n   • Renal ultrasound (2022-09-01): Normal kidney size bilaterally (Source: Radiology Report)\n\n**Provenance:** Each finding is linked to its source document, page, and date for verification.\n\n**Note:** This is an illustrative example of evidence retrieval with source provenance. All clinical details are fictional.",
+            sources: ["Illustrative Source: Lab Reports", "Illustrative Source: Nephrology Consult", "Illustrative Source: Radiology Report"]
         },
-        "what are the signs of pneumonia": {
-            answer: "Clinical documentation indicates that pneumonia presents with the following signs and symptoms:\n\n**Respiratory Symptoms:**\n• **Cough** - Often productive with yellow, green, or bloody sputum\n• **Shortness of breath** - May worsen with activity\n• **Chest pain** - Sharp, worse with breathing or coughing (pleuritic)\n• **Rapid, shallow breathing**\n\n**Systemic Symptoms:**\n• **Fever** - Often high grade (>100.4°F/38°C)\n• **Chills and sweating**\n• **Fatigue and weakness**\n• **Loss of appetite**\n• **Confusion** - Especially in elderly patients\n\n**Physical Examination Findings:**\n• Crackles or rales on lung auscultation\n• Decreased breath sounds\n• Dullness to percussion\n• Increased tactile fremitus\n\n**Diagnostic Confirmation:**\n• Chest X-ray showing infiltrates\n• Elevated white blood cell count\n• Sputum culture if bacterial pneumonia suspected\n• Pulse oximetry may show low oxygen saturation\n\n**Risk Factors:**\n• Age >65 or <2 years\n• Chronic diseases (COPD, diabetes, heart disease)\n• Weakened immune system\n• Smoking\n\nEarly recognition and treatment with appropriate antibiotics (for bacterial pneumonia) or supportive care (for viral pneumonia) is important for preventing complications.",
-            sources: ["PMID:32004513", "PMID:33891156", "PMC-Patients-241"]
+        "flag uncertain findings for review": {
+            answer: "**Uncertain Findings — Flagged for Human Review — Illustrative Example**\n\n**Patient:** Robert Chen (fictional)\n**Records Analyzed:** 18 documents\n\n**Findings Requiring Clinician Review:**\n\n1. **Conflicting Allergy Documentation** (Confidence: Low)\n   • Primary care record lists penicillin allergy (reaction: rash)\n   • Surgical pre-op note states \"No Known Drug Allergies\"\n   • Recommendation: Verify allergy status with patient before prescribing\n\n2. **Ambiguous Lab Interpretation** (Confidence: Medium)\n   • TSH 5.2 mIU/L noted in two consecutive panels\n   • One provider note documents \"thyroid function normal\"; another notes \"borderline hypothyroidism — monitor\"\n   • Recommendation: Clinical judgment needed on whether treatment is indicated\n\n3. **Incomplete Follow-Up** (Confidence: High — gap confirmed)\n   • Imaging report (2023-04-15) recommends follow-up CT in 6 months\n   • No subsequent imaging found in available records through 2024-03\n   • Recommendation: Confirm whether follow-up imaging was completed elsewhere\n\n**Note:** This is an illustrative example of how AI-assisted analysis flags uncertain or conflicting findings for human review. All patient names and clinical details are fictional. Flagged findings require verification by a qualified clinician.",
+            sources: ["Illustrative Source: PCP Records", "Illustrative Source: Surgical Pre-Op", "Illustrative Source: Lab Panels", "Illustrative Source: Radiology Report"]
         },
-        "chest pain": {
-            answer: "Based on the clinical literature, chest pain can have multiple causes:\n\n**Cardiac Causes:**\n• **Acute Coronary Syndrome** - Crushing, pressure-like pain, may radiate to arm/jaw\n• **Angina** - Exertional chest discomfort, relieved by rest\n• **Myocardial Infarction** - Severe, persistent pain with associated symptoms\n• **Pericarditis** - Sharp pain, worse with breathing, relieved by leaning forward\n\n**Pulmonary Causes:**\n• **Pulmonary Embolism** - Sudden onset, associated with dyspnea\n• **Pneumonia** - Pain with breathing, fever, productive cough\n• **Pneumothorax** - Sudden sharp pain, shortness of breath\n• **Pleurisy** - Sharp, localized pain worse with deep breathing\n\n**Gastrointestinal Causes:**\n• **GERD** - Burning sensation, worse after meals or lying down\n• **Esophageal spasm** - Sudden severe pain mimicking cardiac pain\n• **Peptic ulcer disease** - Burning epigastric pain\n\n**Musculoskeletal Causes:**\n• **Costochondritis** - Tenderness at costochondral junctions\n• **Muscle strain** - Pain with movement, history of exertion\n\n**Diagnostic Approach:**\n• ECG to rule out cardiac causes\n• Cardiac biomarkers (troponin)\n• Chest X-ray\n• Clinical history and physical examination\n\nImmediate evaluation is essential for chest pain, especially with red flags: radiation to arm/jaw, diaphoresis, shortness of breath, or hemodynamic instability.",
-            sources: ["PMID:33245234", "PMID:31567091", "PMC-Patients-312"]
+        "show clinical document analysis": {
+            answer: "**Clinical Document Analysis — Illustrative Example**\n\n**Document:** Discharge Summary — Regional Medical Center (fictional)\n**Patient:** Sarah Williams (fictional)\n**Processed:** 4 pages, mixed structured and narrative text\n\n**Extracted Information:**\n\n**Admission Details:**\n• Date: 2024-01-10 | Discharge: 2024-01-14\n• Admitting Diagnosis: Community-acquired pneumonia\n• Attending: Dr. A. Patel (fictional)\n\n**Clinical Findings (structured from narrative):**\n• Presenting symptoms: Cough, fever (38.9°C), shortness of breath\n• Chest X-ray: Right lower lobe infiltrate\n• Blood cultures: No growth at 48 hours\n\n**Medications at Discharge:**\n• Amoxicillin-clavulanate 875/125 mg — 7-day course\n• Acetaminophen as needed for fever\n\n**Follow-Up Instructions:**\n• Primary care visit within 7 days\n• Repeat chest X-ray in 4-6 weeks\n\n**Document Quality Notes:**\n• Allergies section: Not documented in this summary\n• Home medication list: Not included — may need reconciliation with pharmacy records\n\n**Note:** This is an illustrative example of clinical document structuring and information extraction. All names and clinical details are fictional.",
+            sources: ["Illustrative Source: Discharge Summary", "Illustrative Source: Radiology Report"]
         },
-        "asthma": {
-            answer: "Clinical evidence on asthma management and presentation:\n\n**Clinical Presentation:**\n• **Wheezing** - High-pitched whistling sound during breathing\n• **Shortness of breath** - Especially with exertion or at night\n• **Chest tightness** - Feeling of constriction\n• **Cough** - Often worse at night or early morning, may be dry or productive\n• **Variable symptoms** - Symptoms fluctuate over time and in intensity\n\n**Diagnosis:**\n• **Spirometry** - Shows reversible airflow obstruction (FEV1 improvement ≥12% after bronchodilator)\n• **Peak flow monitoring** - Daily variability >20%\n• **Clinical history** - Recurrent respiratory symptoms, triggers\n• **Physical examination** - May be normal between exacerbations\n\n**Management Approach:**\n• **Quick-relief medications** - Short-acting beta-agonists (albuterol) for acute symptoms\n• **Controller medications** - Inhaled corticosteroids as first-line for persistent asthma\n• **Add-on therapy** - LABAs, leukotriene modifiers, or biologics for severe cases\n• **Trigger avoidance** - Allergens, irritants, cold air\n• **Action plan** - Written plan for symptom monitoring and medication adjustment\n\n**Severity Classification:**\n• Intermittent: Symptoms ≤2 days/week\n• Mild persistent: Symptoms >2 days/week but not daily\n• Moderate persistent: Daily symptoms\n• Severe persistent: Symptoms throughout the day\n\nRegular follow-up and adherence to controller therapy are essential for optimal asthma control and prevention of exacerbations.",
-            sources: ["PMID:32654592", "PMID:31891456", "PMC-Patients-267"]
-        },
-        "stroke": {
-            answer: "According to clinical documentation, stroke recognition and management:\n\n**Warning Signs (FAST):**\n• **F**ace drooping - Unilateral facial weakness\n• **A**rm weakness - One arm drifts downward\n• **S**peech difficulty - Slurred speech or inability to speak\n• **T**ime to call emergency services - Time is critical\n\n**Additional Symptoms:**\n• Sudden severe headache\n• Vision changes (one or both eyes)\n• Difficulty walking, dizziness, loss of balance\n• Confusion or trouble understanding speech\n• Numbness or weakness, especially on one side\n\n**Types of Stroke:**\n• **Ischemic (87%)** - Blood clot blocks artery\n• **Hemorrhagic (13%)** - Blood vessel ruptures\n• **TIA (transient ischemic attack)** - Temporary blockage, \"warning stroke\"\n\n**Immediate Management:**\n• **Time-critical intervention** - \"Time is brain\"\n• **CT scan** - Differentiate ischemic from hemorrhagic\n• **Thrombolysis (tPA)** - Within 4.5 hours for eligible ischemic stroke patients\n• **Thrombectomy** - Mechanical clot removal for large vessel occlusions\n• **Blood pressure management**\n• **Supportive care** - Airway, breathing, circulation\n\n**Prevention:**\n• Control hypertension, diabetes, high cholesterol\n• Antiplatelet therapy (aspirin, clopidogrel)\n• Anticoagulation for atrial fibrillation\n• Lifestyle: smoking cessation, exercise, healthy diet\n• Carotid endarterectomy for significant stenosis\n\nRapid recognition and treatment within the therapeutic window significantly improves outcomes and reduces disability.",
-            sources: ["PMID:34990148", "PMID:33891234", "PMC-Patients-189"]
-        },
-        "copd": {
-            answer: "Clinical evidence on chronic obstructive pulmonary disease (COPD):\n\n**Clinical Features:**\n• **Dyspnea** - Progressive shortness of breath, worse with exertion\n• **Chronic cough** - Often productive\n• **Sputum production** - Daily, especially in chronic bronchitis\n• **Wheezing and chest tightness**\n• **Risk factors** - Smoking (primary), occupational exposures, biomass fuel\n\n**Diagnosis:**\n• **Spirometry** - FEV1/FVC ratio <0.70 confirms airflow limitation\n• **Severity grading** - Based on FEV1 percentage predicted (GOLD criteria)\n• **Chest X-ray** - Hyperinflation, flattened diaphragm\n• **Clinical history** - Smoking history, symptom assessment\n\n**Pharmacological Management:**\n• **Bronchodilators** - Long-acting beta-agonists (LABA) and/or long-acting muscarinic antagonists (LAMA)\n• **Inhaled corticosteroids** - Added for patients with frequent exacerbations\n• **Combination therapy** - LABA + LAMA or triple therapy (LABA + LAMA + ICS)\n• **Oxygen therapy** - For chronic hypoxemia\n• **Antibiotics/steroids** - For acute exacerbations\n\n**Non-Pharmacological Management:**\n• **Smoking cessation** - Most important intervention\n• **Pulmonary rehabilitation** - Improves quality of life and exercise capacity\n• **Vaccinations** - Influenza annually, pneumococcal vaccine\n• **Nutritional support** - Maintain healthy weight\n\n**Exacerbation Management:**\n• Increased bronchodilator use\n• Systemic corticosteroids\n• Antibiotics if signs of bacterial infection\n• Supplemental oxygen if needed\n\nEarly diagnosis and comprehensive management can slow disease progression and improve quality of life.",
-            sources: ["PMID:35123789", "PMID:32890145", "PMC-Patients-298"]
-        },
-        "lab tests diagnose anemia": {
-            answer: "Laboratory testing for anemia diagnosis includes:\n\n**Initial Screening Tests:**\n• **Complete Blood Count (CBC)** - Primary screening test\n  - Hemoglobin (Hb) - Low in anemia (M: <13.5 g/dL, F: <12 g/dL)\n  - Hematocrit (Hct) - Percentage of blood that is RBCs\n  - Mean Corpuscular Volume (MCV) - Classifies anemia type\n  - Red Blood Cell (RBC) count - Number of red blood cells\n\n**Classification by MCV:**\n• **Microcytic (MCV <80 fL)** - Iron deficiency, thalassemia, chronic disease\n• **Normocytic (MCV 80-100 fL)** - Acute blood loss, hemolysis, chronic disease\n• **Macrocytic (MCV >100 fL)** - B12/folate deficiency, liver disease, hypothyroidism\n\n**Additional Diagnostic Tests:**\n• **Reticulocyte count** - Assesses bone marrow response\n• **Peripheral blood smear** - Examines RBC morphology\n• **Iron studies** - Serum iron, TIBC, ferritin, transferrin saturation\n• **Vitamin B12 and folate levels**\n• **Hemoglobin electrophoresis** - For hemoglobinopathies\n• **Serum bilirubin and LDH** - Elevated in hemolysis\n• **Coombs test** - For autoimmune hemolytic anemia\n\n**Specific Patterns:**\n• **Iron deficiency** - Low ferritin (<30 ng/mL), low serum iron, high TIBC\n• **B12 deficiency** - Low B12, elevated MCV, hypersegmented neutrophils\n• **Hemolysis** - Elevated reticulocytes, LDH, indirect bilirubin; low haptoglobin\n• **Chronic disease** - Normal/low TIBC, normal/high ferritin\n\n**Clinical Correlation:**\nInterpret lab results in context of clinical presentation, history (bleeding, diet, medications), and physical findings (pallor, jaundice, splenomegaly). Further testing guided by initial results.",
-            sources: ["PMID:33456789", "PMID:34123567", "PMC-Patients-401"]
-        },
-        "prevent cardiovascular disease": {
-            answer: "Evidence-based strategies for cardiovascular disease prevention:\n\n**Risk Factor Modification:**\n• **Blood Pressure Control** - Target <130/80 mmHg for most adults\n• **Lipid Management** - LDL <100 mg/dL (lower for high-risk patients)\n• **Diabetes Control** - HbA1c <7% reduces microvascular and macrovascular complications\n• **Smoking Cessation** - Single most important modifiable risk factor\n• **Weight Management** - BMI 18.5-24.9 kg/m², waist circumference control\n\n**Lifestyle Interventions:**\n• **Physical Activity** - ≥150 min/week moderate-intensity or 75 min/week vigorous exercise\n• **Dietary Modifications**\n  - Mediterranean or DASH diet patterns\n  - Increase fruits, vegetables, whole grains, fish, nuts\n  - Limit saturated fat, trans fat, sodium, added sugars\n  - Moderate alcohol consumption if any\n• **Stress Management** - Meditation, yoga, adequate sleep\n\n**Pharmacological Prevention:**\n• **Antiplatelet Therapy** - Aspirin for secondary prevention, select high-risk primary prevention\n• **Statins** - For elevated LDL or high cardiovascular risk (ASCVD risk ≥7.5%)\n• **Antihypertensives** - ACE inhibitors, ARBs, thiazides, calcium channel blockers\n• **Diabetes Medications** - Metformin, SGLT2 inhibitors, GLP-1 agonists with CV benefits\n\n**Screening and Monitoring:**\n• **Risk Assessment** - Calculate 10-year ASCVD risk (Pooled Cohort Equations)\n• **Blood Pressure** - Regular monitoring, home BP measurements\n• **Lipid Panel** - Screening starting age 20, frequency based on risk\n• **Diabetes Screening** - Overweight/obese with risk factors, all adults ≥45 years\n• **Family History** - Premature CVD increases risk\n\n**High-Risk Populations:**\n• More aggressive targets and interventions\n• Consider advanced lipid testing, coronary calcium scoring\n• Early intervention crucial\n\nCombined lifestyle and pharmacological approaches provide greatest benefit. Regular follow-up and adherence essential for long-term prevention.",
-            sources: ["PMID:35678901", "PMID:33234567", "PMC-Patients-367", "PMC-Patients-389"]
+        "analyze longitudinal record": {
+            answer: "**Longitudinal Record Analysis — Illustrative Example**\n\n**Patient:** David Park (fictional)\n**Record Span:** 2019-2024 | 31 documents across 5 providers\n\n**Key Longitudinal Findings:**\n\n**Diabetes Management Trend:**\n• HbA1c: 6.8% (2019) → 7.4% (2021) → 8.1% (2023) → 7.6% (2024)\n• Medications adjusted from monotherapy to dual therapy in 2022\n• Pattern suggests gradual progression followed by improved control after treatment change\n\n**Blood Pressure Trend:**\n• Averaged 128/82 (2019-2020) → 142/88 (2022) → 134/80 (2024)\n• Antihypertensive added in 2022; dose increased in 2023\n\n**Care Coordination Observations:**\n• Endocrinology referral recommended (2022-03) — first endocrinology visit documented 2022-09 (6-month gap)\n• Three different primary care providers over 5-year span\n• Medication lists inconsistent between two of the three PCPs\n\n**Note:** This is an illustrative example of longitudinal record analysis. All patient names, dates, and clinical values are fictional. Findings require verification by a qualified clinician.",
+            sources: ["Illustrative Source: PCP Records (3 providers)", "Illustrative Source: Endocrinology Notes", "Illustrative Source: Lab Panels"]
         }
     };
 
-    // Get a mock response based on query
+    // Match a scripted response based on query keywords
     function getMockResponse(query) {
-        const normalizedQuery = query.toLowerCase().trim();
+        const q = query.toLowerCase().trim();
 
-        // Check for exact or partial matches
+        // Keyword-to-key mapping for flexible matching
+        const keywordMap = [
+            { keywords: ["summarize", "summary", "patient record", "record summary"], key: "summarize the patient record" },
+            { keywords: ["timeline", "reconstruct", "chronolog", "history"], key: "reconstruct the patient timeline" },
+            { keywords: ["medication", "discrepan", "reconcil", "med list", "prescri"], key: "check for medication discrepancies" },
+            { keywords: ["evidence", "provenance", "diagnosis", "supporting", "source"], key: "find supporting clinical evidence" },
+            { keywords: ["uncertain", "flag", "review", "conflicting", "ambiguous"], key: "flag uncertain findings for review" },
+            { keywords: ["document analysis", "extract", "structur", "discharge", "clinical document"], key: "show clinical document analysis" },
+            { keywords: ["longitudinal", "trend", "long-term", "over time", "progression"], key: "analyze longitudinal record" }
+        ];
+
+        // Check for exact key match first
         for (const [key, response] of Object.entries(mockResponses)) {
-            if (normalizedQuery.includes(key) || key.includes(normalizedQuery)) {
+            if (q.includes(key) || key.includes(q)) {
                 return response;
             }
         }
 
-        // Check for summary keywords
-        if (normalizedQuery.includes('summarize') || normalizedQuery.includes('summary') || normalizedQuery.includes('overview')) {
-            return {
-                answer: "I can help summarize clinical information from medical documents. The system uses retrieval-augmented generation (RAG) to find relevant clinical cases and synthesize key information.\n\nFor this demo, try one of the example questions on the left, or ask about:\n• Symptoms of specific conditions\n• Diagnostic approaches\n• Treatment options\n• Management strategies",
-                sources: ["Demo Response"]
-            };
+        // Check for keyword matches
+        for (const mapping of keywordMap) {
+            if (mapping.keywords.some(kw => q.includes(kw))) {
+                return mockResponses[mapping.key];
+            }
         }
 
-        // Default response for unknown queries
+        // Default response for unrecognized queries
         return {
-            answer: "Thank you for your question! In a production environment, I would search through thousands of clinical documents to find relevant information and provide a comprehensive answer with source citations.\n\nFor this demo, please try one of the example questions on the left to see how the system works with real clinical data.",
-            sources: ["Demo Response"]
+            answer: "This scripted demonstration includes a limited set of predefined responses that illustrate clinical document workflows.\n\nPlease try one of the example questions to see illustrations of:\n• Patient record summarization\n• Timeline reconstruction\n• Medication discrepancy detection\n• Evidence retrieval and provenance\n• Flagging uncertain findings for human review\n• Clinical document analysis\n• Longitudinal record analysis\n\nIn a production system, AI agents would process connected clinical documents and return evidence-linked findings for clinician review.",
+            sources: ["Demonstration Response"]
         };
     }
 
@@ -532,13 +527,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
 
-        // Format content with line breaks
-        const paragraphs = content.split('\n\n');
-        paragraphs.forEach(para => {
+        // Render message content
+        if (isUser) {
+            // User input: safe text rendering only
             const p = document.createElement('p');
-            p.innerHTML = para.replace(/\n/g, '<br>');
+            p.textContent = content;
             contentDiv.appendChild(p);
-        });
+        } else {
+            // Trusted scripted responses: allow formatting
+            const paragraphs = content.split('\n\n');
+            paragraphs.forEach(para => {
+                const p = document.createElement('p');
+                p.innerHTML = para.replace(/\n/g, '<br>');
+                contentDiv.appendChild(p);
+            });
+        }
 
         // Add sources if provided
         if (sources && sources.length > 0) {
@@ -718,5 +721,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize demo tabs and chat when ready
     initDemoTabs();
     initDemoChat();
+
+    // ---- Logo lightbox modal ----
+    const logoModal = document.getElementById('logoModal');
+    if (logoModal) {
+        const openModal = (e) => {
+            e.preventDefault();
+            logoModal.classList.add('active');
+        };
+
+        const navLogoLink = document.getElementById('navLogoLink');
+        const footerLogoLink = document.getElementById('footerLogoLink');
+        const logoModalClose = document.getElementById('logoModalClose');
+        const logoModalContent = logoModal.querySelector('.logo-modal-content');
+
+        if (navLogoLink) navLogoLink.addEventListener('click', openModal);
+        if (footerLogoLink) footerLogoLink.addEventListener('click', openModal);
+
+        logoModal.addEventListener('click', () => {
+            logoModal.classList.remove('active');
+        });
+
+        if (logoModalContent) {
+            logoModalContent.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        if (logoModalClose) {
+            logoModalClose.addEventListener('click', () => {
+                logoModal.classList.remove('active');
+            });
+        }
+    }
 
 });
