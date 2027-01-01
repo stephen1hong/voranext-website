@@ -1,136 +1,54 @@
-# Security Protection Summary
+# Security
 
-## 🛡️ Anti-Redirect Protections
+## Content Security Policy
 
-This website implements **multiple layers of defense** against malicious redirects and unauthorized navigation.
+All pages include a Content Security Policy delivered via `<meta http-equiv>` tag. The policy restricts script execution, style loading, form submissions, and resource origins.
 
-### Layer 1: Content Security Policy (CSP) Headers
+- `script-src 'self'` — only same-origin scripts are executed; no inline scripts
+- `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com` — styles from same origin and Google Fonts
+- `font-src https://fonts.gstatic.com` — font files from Google Fonts only
+- `img-src 'self' data: https:` — images from same origin and HTTPS sources
+- `connect-src 'self' https://voranex-contact-api.voranexai.workers.dev` — network requests limited to same origin and the contact form endpoint (homepage only)
+- `form-action 'self' https://voranex-contact-api.voranexai.workers.dev` — form submissions restricted (homepage only)
+- `base-uri 'self'` — prevents base tag hijacking
+- `object-src 'none'` — blocks plugin-based content
 
-**Located in:** `index.html` (lines 6-13)
+The healthcare and privacy pages use equivalent policies without the contact form endpoint.
 
-```
-Content-Security-Policy:
-  - navigate-to 'self'      → BLOCKS navigation to external sites
-  - form-action 'self'      → Forms can ONLY submit to same origin
-  - base-uri 'self'         → Prevents <base> tag hijacking
-  - frame-ancestors 'none'  → Cannot be embedded in iframes
-  - object-src 'none'       → Blocks <object> tag exploits
-  - embed-src 'none'        → Blocks <embed> tag exploits
-```
+## Referrer Policy
 
-**What this prevents:**
-- ✅ Form submissions to external/malicious sites
-- ✅ Base tag URL manipulation attacks
-- ✅ Clickjacking and iframe embedding
-- ✅ Plugin-based redirect attacks
+All pages set `strict-origin-when-cross-origin` via `<meta name="referrer">`, limiting referrer information sent to external services.
 
-### Layer 2: JavaScript Runtime Protection
+## JavaScript Runtime Protections
 
-**Located in:** `script.js` (lines 7-98)
+The homepage includes client-side protections in `script.js`:
 
-**Active Protections:**
+- Overrides `window.open` to block unauthorized popups
+- Validates link click destinations against an allowed domain list
+- Monitors for injected `<meta refresh>` tags via MutationObserver
+- Intercepts unauthorized `history.pushState` and `history.replaceState` calls
 
-1. **window.open() Blocking**
-   - Intercepts and blocks all popup/window redirects
-   - Logs attempts for monitoring
+These are defense-in-depth measures. The primary protection is the Content Security Policy.
 
-2. **Link Click Validation**
-   - Monitors ALL link clicks in real-time
-   - Validates destination URLs
-   - Blocks external navigation not in whitelist
-   - Shows security alert to user
+## Form Security
 
-3. **History API Protection**
-   - Blocks unauthorized `history.pushState()`
-   - Blocks unauthorized `history.replaceState()`
-   - Prevents history manipulation attacks
+The contact form submits to a Cloudflare Worker endpoint over HTTPS. JavaScript prevents default form submission and uses `fetch()` with `FormData`. Client-side validation checks required fields and email format. A hidden honeypot field provides basic spam prevention.
 
-4. **Meta Refresh Blocking**
-   - Monitors DOM for injected `<meta refresh>` tags
-   - Automatically removes malicious refresh redirects
-   - Real-time DOM mutation monitoring
+## Known Limitations
 
-5. **Iframe Injection Prevention**
-   - Scans for unauthorized iframes every 2 seconds
-   - Removes suspicious iframe elements
-   - Protects against injection attacks
+- Security headers that require HTTP response delivery (HSTS, X-Frame-Options, X-Content-Type-Options, Permissions-Policy) are not currently set. GitHub Pages does not support custom response headers. Adding these headers requires a CDN proxy or equivalent infrastructure.
+- `frame-ancestors` cannot be set via meta tag CSP. Clickjacking protection requires HTTP-delivered CSP or X-Frame-Options.
+- `'unsafe-inline'` remains in `style-src` for inline style attributes.
 
-### Layer 3: HTTP Security Headers
+## External Dependencies
 
-**Located in:** `index.html` (lines 8-13)
+- **Google Fonts** — CSS and font files loaded from `fonts.googleapis.com` and `fonts.gstatic.com`
+- **Cloudflare Workers** — contact form processing endpoint
 
-```
-X-Frame-Options: DENY
-  → Prevents the site from being framed by ANY domain
+No other third-party JavaScript, analytics, or tracking services are used.
 
-Strict-Transport-Security: max-age=31536000
-  → Forces HTTPS for 1 year, prevents HTTP downgrade attacks
+## Security Contact
 
-X-Content-Type-Options: nosniff
-  → Prevents MIME-type confusion attacks
+Report vulnerabilities to: security@voranex.ai
 
-X-XSS-Protection: 1; mode=block
-  → Browser-level XSS attack protection
-```
-
-### Layer 4: Form Security
-
-**Located in:** `index.html` (line 309) & `script.js` (line 245)
-
-- Form has NO action attribute (no auto-redirect)
-- JavaScript prevents default submission with `e.preventDefault()`
-- Form only displays status messages, never redirects
-- Email validation prevents injection attacks
-
-### Layer 5: Code Review Verified
-
-**All links verified:**
-- ✅ Only internal anchor links (`#services`, `#about`, etc.)
-- ✅ No external redirect URLs
-- ✅ No `window.location` assignments
-- ✅ No `location.href` modifications
-- ✅ No dynamic URL generation
-
-## 🎯 Attack Scenarios Blocked
-
-| Attack Type | Protection Layer | Status |
-|------------|------------------|--------|
-| Form redirect to phishing site | CSP form-action | ✅ BLOCKED |
-| JavaScript window.open popup | Runtime protection | ✅ BLOCKED |
-| Meta refresh redirect | DOM monitoring | ✅ BLOCKED |
-| Base tag URL hijacking | CSP base-uri | ✅ BLOCKED |
-| Iframe clickjacking | X-Frame-Options + CSP | ✅ BLOCKED |
-| External link injection | Click validation | ✅ BLOCKED |
-| History manipulation | History API protection | ✅ BLOCKED |
-| Malicious iframe injection | Iframe scanner | ✅ BLOCKED |
-| Plugin-based redirects | CSP object/embed blocking | ✅ BLOCKED |
-
-## 🔍 Monitoring & Logging
-
-All blocked attempts are logged to browser console:
-- `console.warn()` for suspicious activity
-- `console.error()` for blocked attacks
-- User alerts for external navigation attempts
-
-## 🔐 Additional Security Measures
-
-1. **HTTPS Enforcement** - HSTS header forces encrypted connections
-2. **Subresource Integrity** - Only trusted resources can load
-3. **Referrer Policy** - Protects user privacy on external navigation
-4. **Permissions Policy** - Blocks access to camera, microphone, geolocation
-5. **Security.txt** - Responsible disclosure endpoint
-
-## ✅ Security Verification
-
-**Last Audit:** 2026-04-29
-**Status:** All layers active and verified
-**External Dependencies:** Google Fonts (trusted CDN only)
-**Known Vulnerabilities:** None
-
-## 📞 Security Contact
-
-If you discover a security vulnerability, please email:
-- security@voranex.ai
-
-Or use our security.txt file:
-- https://www.voranex.ai/.well-known/security.txt
+See also: https://www.voranex.ai/.well-known/security.txt

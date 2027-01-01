@@ -5,13 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://voranex-contact-api.voranexai.workers.dev; base-uri 'self'; form-action 'self' https://voranex-contact-api.voranexai.workers.dev; object-src 'none';">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://voranex-contact-api.voranexai.workers.dev; base-uri 'self'; form-action 'self' https://voranex-contact-api.voranexai.workers.dev; object-src 'none';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
-    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
 
     <title>Voranex.ai — Evidence-Grounded Healthcare AI</title>
     <meta name="description" content="Voranex.ai develops evidence-grounded AI for clinical document intelligence, case investigation, healthcare AI assistants, and human-supervised workflows.">
@@ -56,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.ico">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -65,7 +61,7 @@
 <!-- Navigation -->
 <nav class="navbar" id="navbar">
     <div class="container nav-container">
-        <a href="#" class="logo" onclick="document.getElementById('logoModal').classList.add('active');return false;">
+        <a href="#" class="logo" id="navLogoLink">
             <img src="Voranex_Logo.png" alt="Voranex.ai" class="logo-img" draggable="false">
             <span class="logo-text">Voranex<span class="logo-accent">.ai</span></span>
         </a>
@@ -300,7 +296,7 @@
         <div class="section-header">
             <span class="section-tag">How It Works</span>
             <h2>From Integration to<br><span class="text-gradient">Intelligent Action</span></h2>
-            <p>Secure, scalable AI deployment for healthcare document workflows.</p>
+            <p>AI-powered workflows for healthcare document processing.</p>
         </div>
         <div class="steps-grid">
             <div class="step">
@@ -334,8 +330,8 @@
 <section class="demo" id="demo">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">Try It Live</span>
-            <h2><span class="text-gradient">Experience Our AI Solutions</span></h2>
+            <span class="section-tag">Interactive Demo</span>
+            <h2><span class="text-gradient">Explore AI Demonstrations</span></h2>
             <p>Explore interactive demos showcasing our AI capabilities in healthcare</p>
         </div>
 
@@ -357,50 +353,38 @@
                 <h3>Example Questions</h3>
                 <p class="demo-sidebar-subtitle">Click to try</p>
                 <div class="example-questions">
-                    <button class="example-btn" data-question="What are the symptoms of diabetes?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the symptoms of diabetes?
-                    </button>
-                    <button class="example-btn" data-question="How is hypertension diagnosed?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        How is hypertension diagnosed?
-                    </button>
-                    <button class="example-btn" data-question="What treatments are available for heart failure?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What treatments are available for heart failure?
-                    </button>
-                    <button class="example-btn" data-question="Summarize diabetes management strategies">
+                    <button class="example-btn" data-question="Summarize the patient record">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-                        Summarize diabetes management strategies
+                        Summarize the patient record
                     </button>
-                    <button class="example-btn" data-question="What are the signs of pneumonia?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the signs of pneumonia?
+                    <button class="example-btn" data-question="Reconstruct the patient timeline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                        Reconstruct the patient timeline
                     </button>
-                    <button class="example-btn" data-question="What causes chest pain?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What causes chest pain?
-                    </button>
-                    <button class="example-btn" data-question="How is asthma managed?">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        How is asthma managed?
-                    </button>
-                    <button class="example-btn" data-question="What are the warning signs of stroke?">
+                    <button class="example-btn" data-question="Check for medication discrepancies">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        What are the warning signs of stroke?
+                        Check for medication discrepancies
                     </button>
-                    <button class="example-btn" data-question="What lab tests diagnose anemia?">
+                    <button class="example-btn" data-question="Find supporting clinical evidence">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Find supporting clinical evidence
+                    </button>
+                    <button class="example-btn" data-question="Flag uncertain findings for review">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Flag uncertain findings for review
+                    </button>
+                    <button class="example-btn" data-question="Show clinical document analysis">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-                        What lab tests diagnose anemia?
+                        Show clinical document analysis
                     </button>
-                    <button class="example-btn" data-question="How to prevent cardiovascular disease?">
+                    <button class="example-btn" data-question="Analyze longitudinal record">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        How to prevent cardiovascular disease?
+                        Analyze longitudinal record
                     </button>
                 </div>
-                <div class="demo-info">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <p>This demo uses sample clinical data from PMC-Patients dataset for demonstration purposes only.</p>
+                <div class="demo-disclaimer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <p>This interactive demonstration uses predefined responses and illustrative clinical information. It is not connected to a live AI model and is not intended for medical advice, diagnosis, treatment, or clinical decision-making.</p>
                 </div>
             </div>
             <div class="demo-chat">
@@ -410,7 +394,7 @@
                             <span class="status-dot"></span>
                             <span>AI Assistant</span>
                         </div>
-                        <span class="chat-subtitle">Clinical Document Q&A Demo</span>
+                        <span class="chat-subtitle">Scripted Clinical Workflow Demonstration</span>
                     </div>
                 </div>
                 <div class="chat-messages" id="chatMessages">
@@ -419,8 +403,8 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         </div>
                         <div class="message-content">
-                            <p>Hello! I'm your clinical AI assistant. I can help answer questions about clinical documents, summarize medical information, and provide insights from clinical literature.</p>
-                            <p>Try asking a question or click one of the examples on the left!</p>
+                            <p>Welcome to this scripted demonstration of clinical document workflows. Select an example question to see illustrations of patient record summarization, timeline reconstruction, medication discrepancy detection, evidence retrieval, and more.</p>
+                            <p>This demo uses predefined responses. It is not a live AI model.</p>
                         </div>
                     </div>
                 </div>
@@ -430,13 +414,18 @@
                             type="text"
                             class="chat-input"
                             id="chatInput"
-                            placeholder="Ask about symptoms, treatments, diagnoses..."
+                            placeholder="Try an example question or type a keyword..."
                             autocomplete="off"
                         >
                         <button class="chat-send-btn" id="chatSendBtn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                         </button>
                     </div>
+                    <div class="chat-input-warning">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Do not enter real patient information, medical records, or sensitive personal information.</span>
+                    </div>
+                    <div class="chat-local-notice">Your chat messages are processed locally in your browser and are not sent to an AI service.</div>
                 </div>
             </div>
         </div>
@@ -449,7 +438,7 @@
                     <div class="video-demo-content">
                         <div class="video-demo-header">
                             <h3>Agentic Clinical Document Investigation Platform</h3>
-                            <p>Watch how our AI agents autonomously analyze and investigate clinical documents, providing intelligent insights and decision support.</p>
+                            <p>See how specialized AI agents investigate clinical documents, reconstruct patient timelines, identify discrepancies, and surface evidence-linked findings for human review.</p>
                         </div>
                         <div class="video-wrapper">
                             <video controls controlsList="nodownload" preload="metadata">
@@ -531,6 +520,10 @@
                         <label for="challenge" style="display: block; margin-bottom: 8px; color: var(--text-primary); font-weight: 500; font-size: 0.95rem;">What challenge are you exploring?</label>
                         <textarea id="challenge" name="message" placeholder="Briefly describe the workflow, information challenge, or decision process you would like to improve." rows="4"></textarea>
                     </div>
+                    <div class="form-phi-warning">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <p>Please describe your workflow or technology needs in general terms. Do not include patient names, medical records, protected health information (PHI), or other sensitive personal information.</p>
+                    </div>
                     <div class="form-group">
                         <select name="stage">
                             <option value="" disabled selected>Optional: What stage are you in?</option>
@@ -545,7 +538,7 @@
                         Request a Private Demo
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                    <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); text-align: center; line-height: 1.5;">Product and technical details are shared selectively with qualified organizations and partners.</p>
+                    <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); text-align: center; line-height: 1.5;">Product and technical details are shared selectively with qualified organizations and partners. See our <a href="/privacy/" style="color: var(--accent-1);">Privacy Notice</a>.</p>
                 </form>
             </div>
         </div>
@@ -557,7 +550,7 @@
     <div class="container">
         <div class="footer-content">
             <div class="footer-brand">
-                <a href="#" class="logo" onclick="document.getElementById('logoModal').classList.add('active');return false;">
+                <a href="#" class="logo" id="footerLogoLink">
                     <img src="Voranex_Logo.png" alt="Voranex.ai" class="logo-img logo-img-sm">
                 </a>
                 <p>Evidence-grounded AI for reliable healthcare workflows.</p>
@@ -566,6 +559,7 @@
                 <a href="#services">Solutions</a>
                 <a href="#how-it-works">How It Works</a>
                 <a href="#about">About</a>
+                <a href="/privacy/">Privacy Notice</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -575,9 +569,9 @@
 </footer>
 
 <!-- Logo Lightbox Modal -->
-<div class="logo-modal" id="logoModal" onclick="this.classList.remove('active')">
-    <div class="logo-modal-content" onclick="event.stopPropagation()">
-        <button class="logo-modal-close" onclick="document.getElementById('logoModal').classList.remove('active')">&times;</button>
+<div class="logo-modal" id="logoModal">
+    <div class="logo-modal-content">
+        <button class="logo-modal-close" id="logoModalClose">&times;</button>
         <img src="Voranex_Logo.png" alt="Voranex.ai">
     </div>
 </div>

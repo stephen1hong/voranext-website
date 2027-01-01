@@ -2,11 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.voranex.ai/</loc>
-        <lastmod>2026-02-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>1.0</priority>
+        <lastmod>2026-12-31</lastmod>
     </url>
     <url>
         <loc>https://www.voranex.ai/healthcare/</loc>
+        <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+        <loc>https://www.voranex.ai/privacy/</loc>
+        <lastmod>2026-12-31</lastmod>
     </url>
 </urlset>
